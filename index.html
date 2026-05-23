@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Soulmate</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+overflow-x:hidden;
+background:white;
+}
+
+/* الصفحة الاولى */
+
+.page1{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:white;
+border:30px solid red;
+}
+
+.box{
+text-align:center;
+}
+
+.title{
+font-size:40px;
+color:red;
+margin-bottom:30px;
+}
+
+.envelope{
+width:250px;
+height:160px;
+background:red;
+margin:auto;
+border-radius:10px;
+position:relative;
+cursor:pointer;
+transition:0.5s;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.circle{
+width:40px;
+height:40px;
+background:gold;
+border-radius:50%;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.text{
+margin-top:25px;
+font-size:25px;
+}
+
+/* الصفحة الثانية */
+
+.page2{
+display:none;
+width:100%;
+height:100vh;
+background:pink;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.poem{
+font-size:35px;
+color:white;
+line-height:2;
+font-weight:bold;
+}
+
+/* صفحة البحث */
+
+.page3{
+display:none;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:white;
+}
+
+.search-title{
+font-size:35px;
+margin-bottom:20px;
+}
+
+.search-box{
+width:350px;
+padding:20px;
+border-radius:40px;
+border:2px solid #ccc;
+font-size:22px;
+text-align:center;
+}
+
+/* العد */
+
+.page4{
+display:none;
+width:100%;
+height:100vh;
+background:black;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+font-size:100px;
+position:relative;
+overflow:hidden;
+}
+
+.falling{
+position:absolute;
+top:-100px;
+color:#00ffcc;
+font-size:30px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(120vh);}
+}
+
+/* صفحات الصور */
+
+.page5,.page6,.page7{
+display:none;
+width:100%;
+height:100vh;
+background:white;
+justify-content:center;
+align-items:center;
+padding:40px;
+gap:40px;
+flex-wrap:wrap;
+position:relative;
+overflow:hidden;
+}
+
+.image{
+width:320px;
+border-radius:20px;
+max-width:90%;
+}
+
+.text-side{
+max-width:400px;
+font-size:30px;
+line-height:2;
+}
+
+.next{
+position:absolute;
+bottom:40px;
+font-size:20px;
+cursor:pointer;
+color:red;
+}
+
+/* موبايل */
+@media (max-width:768px){
+
+.title{font-size:28px;}
+.poem{font-size:22px;}
+.search-title{font-size:22px;}
+.search-box{width:80%;font-size:18px;}
+.page4{font-size:60px;}
+.text-side{font-size:20px;padding:10px;}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page1" id="page1">
+<div class="box">
+<div class="title">💖 soulmateu 💖</div>
+
+<div class="envelope" onclick="openLetter()">
+<div class="circle"></div>
+</div>
+
+<div class="text">اضغط لاظهار الرساله</div>
+</div>
+</div>
+
+<div class="page2" id="page2">
+<div class="poem">
+لو مالَ قلبي عن هواكِ نزعتهُ <br>
+وشريتُ قلباً في هواكِ يذوبُ <br><br>
+آياتُ حبُّكِ في فؤادي أُحكمت <br>
+من قال أنِّي عن هواكِ أتوبُ 💖
+</div>
+</div>
+
+<div class="page3" id="page3">
+<div class="search-title">ما هي اجمل بنت في العالم؟ 💖</div>
+
+<input type="text" class="search-box" id="answer" oninput="checkAnswer()">
+</div>
+
+<div class="page4" id="page4">
+<div id="count">1</div>
+</div>
+
+<div class="page5" id="page5">
+<img src="girl1.jpeg" class="image">
+<div class="text-side">يحبيبي <br>وانت معايا <br>الدنيا مش فارقه معايا 💖</div>
+<div class="next" onclick="openPage6()">التالي</div>
+</div>
+
+<div class="page6" id="page6">
+<img src="girl2.jpeg" class="image">
+<div class="text-side">النظر الي عينيكي <br>يجعلني اتعافي 💖</div>
+<div class="next" onclick="openPage7()">التالي</div>
+</div>
+
+<div class="page7" id="page7">
+<img src="girl3.jpeg" class="image">
+<div class="text-side">
+سيبك من الكلام 💖<br><br>
+تعالي نعمل واحد بقا 😂
+</div>
+</div>
+
+<script>
+
+function openLetter(){
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="flex";
+
+setTimeout(()=>{
+document.getElementById("page2").style.display="none";
+document.getElementById("page3").style.display="flex";
+},10000); // ⬅️ 10 ثواني
+}
+
+function checkAnswer(){
+let value=document.getElementById("answer").value;
+
+if(value=="ندوده"){
+document.getElementById("page3").style.display="none";
+document.getElementById("page4").style.display="flex";
+
+createLetters();
+
+let num=1;
+let counter=setInterval(()=>{
+document.getElementById("count").innerHTML=num;
+num++;
+
+if(num==4){
+clearInterval(counter);
+document.getElementById("page4").style.display="none";
+document.getElementById("page5").style.display="flex";
+}
+},1000);
+}
+}
+
+function createLetters(){
+for(let i=0;i<40;i++){
+let span=document.createElement("span");
+span.innerHTML="LOVE";
+span.classList.add("falling");
+span.style.left=Math.random()*100+"%";
+span.style.animationDuration=(Math.random()*3+2)+"s";
+document.getElementById("page4").appendChild(span);
+}
+}
+
+function openPage6(){
+document.getElementById("page5").style.display="none";
+document.getElementById("page6").style.display="flex";
+}
+
+function openPage7(){
+document.getElementById("page6").style.display="none";
+document.getElementById("page7").style.display="flex";
+}
+
+</script>
+
+</body>
+</html>
+<img src="girl1.jpg" width="200">
+<img src="girl2.jpg" width="200">
+<img src="girl3.jpg" width="200">
